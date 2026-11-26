@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vapaa Valkokangas</title>
+<meta name="description" content="Ilmaiset, mainoksettomat elokuvat ja sarjat laillisista avoimista lähteistä.">
+<meta name="theme-color" content="#102a2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Valkokangas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Vapaa Valkokangas</a>
+  <form id="search" class="search" role="search">
+    <label for="q" class="sr">Hae</label>
+    <input id="q" type="search" placeholder="Hae elokuvia ja sarjoja" autocomplete="off">
+    <button type="submit">Hae</button>
+  </form>
+</header>
+
+<nav class="tabs scroll" id="tabs" aria-label="Kategoriat"></nav>
+
+<main>
+  <section class="band" id="view">
+    <h1 id="heading">Elokuvat</h1>
+    <p id="sub" class="sub"></p>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="status" class="status"></p>
+    <button id="more" class="more" hidden>Näytä lisää</button>
+  </section>
+
+  <section class="band links" id="linkit" hidden>
+    <h1>Muut ilmaiset palvelut</h1>
+    <p class="sub">Nämä avautuvat omalla sivullaan. Ne ovat ilmaisia, mainoksettomia eivätkä vaadi kirjautumista, mutta sisältö ei ole suomeksi.</p>
+    <ul class="linklist">
+      <li><a href="https://www.arte.tv/en/" rel="noopener">ARTE.tv</a><span>Eurooppalaisia elokuvia, dokumentteja ja sarjoja. Kielet: englanti, saksa, ranska ym. tekstityksin.</span></li>
+      <li><a href="https://www.nfb.ca/" rel="noopener">NFB.ca</a><span>Kanadan elokuvalautakunnan tuhansia dokumentteja ja animaatioita englanniksi ja ranskaksi.</span></li>
+      <li><a href="https://archive.org/details/moviesandfilms" rel="noopener">Internet Archive</a><span>Koko elokuva-arkisto suoraan Archiven omalla sivulla.</span></li>
+      <li><a href="https://commons.wikimedia.org/wiki/Category:Videos" rel="noopener">Wikimedia Commons</a><span>Vapaasti käytettäviä videoita ja vanhoja elokuvia.</span></li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="pbar">
+    <h2 id="ptitle"></h2>
+    <button id="fav" class="ghost" type="button" aria-pressed="false">Suosikiksi</button>
+    <button id="close" class="ghost" type="button" aria-label="Sulje">Sulje</button>
+  </div>
+  <div id="stage" class="stage"></div>
+  <p id="pmeta" class="pmeta"></p>
+  <p id="pdesc" class="pdesc"></p>
+</dialog>
+
+<footer class="foot">
+  Sisältö tulee Internet Archivesta ja Wikimedia Commonsista. Ne ovat voittoa tavoittelemattomia avoimia arkistoja, joissa on pääosin vapaasti käytettäviä (public domain) teoksia.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
