@@ -20,11 +20,23 @@ const grid = $('#grid'), statusEl = $('#status'), moreBtn = $('#more');
 let state = {cat:null, page:0, q:'', wmOffset:0, done:false, busy:false, token:0};
 const items = new Map();
 
+// Same film can exist under several ids (re-uploads, or both archives), so match on title + year too.
+const norm = it => String(it.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/\(\s*\d{4}\s*\)|\b(19|20)\d\d\b/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + '|' + (it.year || '');
+const same = (a, b) => a.key === b.key || norm(a) === norm(b);
+const dedupe = list => list.filter((it, i) => it && it.key && list.findIndex(x => x && same(x, it)) === i);
 const store = {
-  get(){ try { return JSON.parse(localStorage.getItem('vv-fav') || '[]'); } catch { return []; } },
-  set(v){ try { localStorage.setItem('vv-fav', JSON.stringify(v)); } catch {} }
+  get(){
+    let v = [];
+    try { v = JSON.parse(localStorage.getItem('vv-fav') || '[]'); } catch {}
+    if (!Array.isArray(v)) v = [];
+    const d = dedupe(v);
+    if (d.length !== v.length) this.set(d); // cleans duplicates saved by earlier versions
+    return d;
+  },
+  set(v){ try { localStorage.setItem('vv-fav', JSON.stringify(dedupe(v))); } catch {} }
 };
-const isFav = key => store.get().some(f => f.key === key);
+const isFav = it => store.get().some(f => same(f, it));
 
 const plain = html => {
   if (!html) return '';
@@ -166,7 +178,7 @@ function show(catId) {
 const dlg = $('#player'), stage = $('#stage'), favBtn = $('#fav');
 let current = null;
 function setFavBtn() {
-  const on = isFav(current.key);
+  const on = isFav(current);
   favBtn.textContent = on ? 'Suosikeissa' : 'Suosikiksi';
   favBtn.setAttribute('aria-pressed', on);
 }
@@ -202,7 +214,7 @@ $('#close').addEventListener('click', closePlayer);
 dlg.addEventListener('close', () => stage.replaceChildren());
 favBtn.addEventListener('click', () => {
   let f = store.get();
-  if (isFav(current.key)) f = f.filter(x => x.key !== current.key);
+  if (f.some(x => same(x, current))) f = f.filter(x => !same(x, current));
   else f.unshift(current);
   store.set(f); setFavBtn();
   if (state.cat?.src === 'fav') show('suosikit');
